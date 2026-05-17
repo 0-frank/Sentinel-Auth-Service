@@ -74,6 +74,7 @@ export const loginUser = async (email, password) => {
     return {
         token,
         username: userFound.username,
+        email: userFound.email,
         roles: userFound.roles.map(r => r.name)
     };
 };
