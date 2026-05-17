@@ -44,21 +44,19 @@ const AdminDashboard = () => {
     };
 
     return (
-        <div>
-            <nav>
-                <div>Panel de Administrador</div>
+        <div className="admin-dashboard">
+            <nav className="sentinel-navbar admin-navbar">
+                <div className="navbar-logo">Panel de Administrador</div>
 
                 <div>
-                    <span>
-                        Rol: {userData?.roles?.[0] || 'admin'}
-                    </span>
-                    <button onClick={handleLogout} style={{ marginLeft: '10px' }}>
+                    <span className="admin-badge"> Rol: {userData?.roles?.[0] || 'admin'}</span>
+                    <button className="btn-logout" onClick={handleLogout} style={{ marginLeft: '10px' }}>
                         Cerrar sesión
                     </button>
                 </div>
             </nav>
 
-            <main>
+            <main className="admin-content">
                 <header>
                     <h1>Consola de Administración de Usuarios</h1>
                 </header>
@@ -70,7 +68,7 @@ const AdminDashboard = () => {
                     ) : users.length === 0 ? (
                         <p>No hay usuarios registrados</p>
                     ) : (
-                        <table border="1" style={{ width: '100%', borderCollapse: 'collapse', marginTop: '10px' }}>
+                        <table className="admin-table">
                             <thead>
                                 <tr>
                                     <th>Nombre de Usuario</th>
