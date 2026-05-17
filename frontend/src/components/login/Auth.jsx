@@ -43,30 +43,39 @@ export const Auth = () => {
     return (
         <div className="auth-container">
             <div className="auth-card">
-                <h2>Sentinel {isRegister ? "Registro" : "Inicio"}</h2>
 
-                <form action={handleSubmit}>
+                <h2 className="auth-title">Sentinel {isRegister ? "Registro" : "Inicio"}</h2>
+                <p className="auth-subtitle">Módulo de Autenticación y Control de Acceso</p>
+
+                <form action={handleSubmit} className="auth-form">
                     {isRegister && (
-                        <>
-                            <label htmlFor="username">Nombre de usuario</label>
-                            <input id="username" name="username" type="text" required />
-                        </>
+                        <div className="auth-input-group">
+                            <label className="auth-label" htmlFor="username">Nombre de usuario</label>
+                            <input className="auth-input" id="username" name="username" type="text" required />
+                        </div>
                     )}
 
-                    <label htmlFor="email">Email</label>
-                    <input id="email" name="email" type="email" required />
+                    <div className="auth-input-group">
+                        <label className="auth-label" htmlFor="email">Email</label>
+                        <input className="auth-input" id="email" name="email" type="email" required />
+                    </div>
 
-                    <label htmlFor="password">Contraseña</label>
-                    <input id="password" name="password" type="password" required />
+                    <div className="auth-input-group">
+                        <label className="auth-label" htmlFor="password">Contraseña</label>
+                        <input className="auth-input" id="password" name="password" type="password" required />
+                    </div>
 
-                    <button type="submit">
+                    <button type="submit" className="auth-submit-btn">
                         {isRegister ? "Crear una cuenta" : "Acceder al sistema"}
                     </button>
                 </form>
 
-                <button onClick={toggleMode} className="toggle-btn">
-                    {isRegister ? "¿Ya tienes cuenta? Inicia sesión" : "¿No tienes cuenta? Regístrate"}
-                </button>
+                <p className="auth-switch-text">
+                    {isRegister ? "¿Ya tienes cuenta?" : "¿No tienes cuenta?"}
+                    <button className="auth-link" onClick={toggleMode}>
+                        {isRegister ? "Inicia sesión" : "Regístrate"}
+                    </button>
+                </p>
             </div>
         </div>
     );
