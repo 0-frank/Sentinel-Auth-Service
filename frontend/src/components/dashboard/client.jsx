@@ -4,7 +4,6 @@ const Dashboard = () => {
     const navigate = useNavigate();
 
     const userData = JSON.parse(localStorage.getItem('user'));
-    console.log("Datos guardados en Sentinel:", userData);
 
     const handleLogout = () => {
         localStorage.removeItem('token');

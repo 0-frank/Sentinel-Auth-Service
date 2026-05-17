@@ -7,9 +7,8 @@ export const Auth = () => {
 
     const isRegister = searchParams.get("register") === "true";
 
-    // Corregido el nombre a handleSubmit y los parámetros internos
     const handleSubmit = async (formData) => {
-        const email = formData.get("email"); // Corregido: "email" (una sola 'l')
+        const email = formData.get("email");
         const password = formData.get("password");
         const username = formData.get("username");
 
@@ -22,9 +21,14 @@ export const Auth = () => {
                 const response = await api.post('/auth/login', { email, password });
 
                 localStorage.setItem('token', response.data.token);
-                localStorage.setItem('user', JSON.stringify(response.data.user || response.data));
+                localStorage.setItem('user', JSON.stringify(response.data));
 
-                navigate("/dashboard");
+                const userRoles = response.data.roles || [];
+                if (userRoles.includes('admin')) {
+                    window.location.href = "/admin";
+                } else {
+                    window.location.href = "/dashboard";
+                }
             }
         } catch (error) {
             console.error("Error en Auth:", error);
